@@ -45,7 +45,43 @@ Niveles 1 → 5: PARTE 1 cimientos es Nivel 1, PARTE 2 instantes es Nivel 2, PAR
 
 ---
 
-## 🧩 PARTE 1: Instante, Calendario, UTC e ISO (Nivel 1/5)
+## 🧱 PARTE 1: Cimientos del Tiempo (Nivel 1/5)
+
+1. ❓ PRETEST — Si sumás 1 día al 28 de febrero de 2024, ¿caés en 29 de febrero o en 1 de marzo?
+   > Respuesta esperada: caés en 29 de febrero, porque 2024 es bisiesto.
+   > Si acertás: camino rápido → andá al punto 7.
+
+2. 🎯 POR QUÉ + LOGRO — Importa porque sin estos cimientos todo lo demás parece magia. Vas a lograr leer cualquier fecha como una cuenta simple.
+
+3. ⚡ VICTORIA RÁPIDA (<5 min) — Dibujá en un papel una recta con 3 marcas: ayer, hoy, mañana. Escribí debajo la fecha de cada marca. Ya tenés una línea de tiempo.
+
+4. 💡 CONCEPTO — Analogía: el tiempo es como una cinta métrica infinita donde cada segundo es un centímetro. Definición: segundo, minuto, hora y día son bloques que se agrupan; el calendario gregoriano es la regla que dice cuántos días trae cada mes; el año bisiesto agrega un día cada 4 años salvo excepciones de siglo.
+
+5. 👀 EJEMPLO RESUELTO — Caso con números concretos: sumar días cruzando fin de mes.
+   * I Do: yo sumo 1 día al 28/02/2024 y llego al 29/02/2024 porque 2024 es bisiesto.
+   * We Do: juntos sumamos 1 día al 28/02/2025 y llegamos al 01/03/2025 porque 2025 no es bisiesto.
+   * You Do: vos sumás 5 días al 27/11/2026 y confirmás que llegás al 02/12/2026 cruzando de mes.
+   * Visual: Ubicar en la recta → Sumar bloques → Leer el nuevo día.
+   * *Cómo leerlo: primero te parás en la fecha, luego avanzás, luego leés.*
+   * ➕ Segundo caso: el día no siempre dura 24 horas. El día que entra el horario de verano dura 23 horas y el día que sale dura 25 horas. Por eso sumar 24 horas no siempre es sumar 1 día de calendario.
+   * ➕ Tercer caso: restar cruza para atrás. Si al 01/12/2026 le restás 4 días llegás al 27/11/2026. Este es el salto del bug real, y por eso hay que comparar instantes con horas incluidas y no solo nombres de día.
+
+6. ⚠️ CONTRA-EJEMPLO / ERROR TÍPICO — Pensar que febrero siempre trae 28 días te rompe las cuentas de vencimientos. Corrección: preguntá siempre si el año es bisiesto antes de asumir el día siguiente.
+   * ➕ Otro error: pensar que 1 día es siempre 24 horas exactas. En cambio de horario de verano esa cuenta te deja una hora corrido. Corrección: para calendario sumá días de calendario, para instantes compará segundos universales.
+
+7. 🧪 PRÁCTICA — Resolvé: 28/02/2024 más 2 días, 28/02/2025 más 2 días, 01/01/2026 menos 1 día.
+   > Respuesta esperada: 28/02/2024 más 2 días es 01/03/2024, 28/02/2025 más 2 días es 02/03/2025, 01/01/2026 menos 1 día es 31/12/2025.
+
+8. 🔁 RECALL — Sin mirar: ¿qué es un bisiesto y por qué cambia las sumas? (Nivel Bloom: comprender.)
+   > Respuesta esperada: es un año con 29 de febrero que agrega un día y mueve todas las sumas que cruzan febrero.
+
+9. 📌 IDEA CLAVE — 🧱 El tiempo es una recta y el calendario es su regla con excepciones.
+
+10. ✅ AUTO-CHEQUEO + SIGUIENTE — [ ] Sumo días cruzando meses. [ ] Sé qué es bisiesto. [ ] Distingo día de 24 horas de día de calendario. Siguiente: PARTE 2 con instantes y calendarios.
+
+---
+
+## 🧩 PARTE 2: Instante, Calendario, UTC e ISO (Nivel 2/5)
 
 1. ❓ PRETEST — Si guardás un cumpleaños como momento con hora, ¿puede cambiar de día al mostrarlo en otro país?
    > Respuesta esperada: sí, porque al convertir la hora a otra zona el día puede moverse.
@@ -77,11 +113,11 @@ Niveles 1 → 5: PARTE 1 cimientos es Nivel 1, PARTE 2 instantes es Nivel 2, PAR
 
 9. 📌 IDEA CLAVE — ⏰ El instante se guarda universal, el cumpleaños se guarda local.
 
-10. ✅ AUTO-CHEQUEO + SIGUIENTE — [ ] Distingo instante de calendario. [ ] Sé qué es UTC. [ ] Sé qué es ISO como texto de viaje. Siguiente: PARTE 2 con zonas y horarios de verano.
+10. ✅ AUTO-CHEQUEO + SIGUIENTE — [ ] Distingo instante de calendario. [ ] Sé qué es UTC. [ ] Sé qué es ISO como texto de viaje. Siguiente: PARTE 3 con zonas y horarios de verano.
 
 ---
 
-## 🧭 PARTE 2: Timezone, Offset y Horario de Verano (Nivel 2/5)
+## 🧭 PARTE 3: Timezone, Offset y Horario de Verano (Nivel 3/5)
 
 1. ❓ PRETEST — Si una ciudad adelanta su reloj en verano, ¿alcanza con guardar menos 3 horas para siempre?
    > Respuesta esperada: no, porque ese menos 3 puede cambiar a menos 2 parte del año.
@@ -108,16 +144,16 @@ Niveles 1 → 5: PARTE 1 cimientos es Nivel 1, PARTE 2 instantes es Nivel 2, PAR
 7. 🧪 PRÁCTICA — Decí qué guardarías: vuelo que sale a las 10:00 de Madrid en julio, turno que es todos los lunes sin hora, registro de sensor con segundo exacto. Luego sumá: llamada entre Madrid y Buenos Aires en julio y en enero, ¿cambia la diferencia?
    > Respuesta esperada: vuelo como instante con ciudad Madrid, lunes como calendario semanal, sensor como instante en UTC. Segunda parte: sí, en julio Madrid está en horario de verano y la diferencia con Buenos Aires es de 5 horas, en enero es de 4 horas.
 
-8. 🔁 RECALL — Sin mirar: ¿por qué la ciudad es más segura que el número solo? (Nivel Bloom: comprender.) Ya reaparece UTC de la PARTE 1.
+8. 🔁 RECALL — Sin mirar: ¿por qué la ciudad es más segura que el número solo? (Nivel Bloom: comprender.) Ya reaparece UTC de la PARTE 2.
    > Respuesta esperada: porque la ciudad conoce los cambios de verano y el número solo queda fijo y se vuelve falso.
 
 9. 📌 IDEA CLAVE — 🗺️ Guarda la ciudad, calcula el número según la fecha.
 
-10. ✅ AUTO-CHEQUEO + SIGUIENTE — [ ] Distingo offset de timezone. [ ] Sé qué rompe el horario de verano. [ ] Evito fechas ambiguas sin zona. Siguiente: PARTE 3 con back y filtros.
+10. ✅ AUTO-CHEQUEO + SIGUIENTE — [ ] Distingo offset de timezone. [ ] Sé qué rompe el horario de verano. [ ] Evito fechas ambiguas sin zona. Siguiente: PARTE 4 con back y filtros.
 
 ---
 
-## 💾 PARTE 3: Back Que Guarda Bien y Filtra Bien (Nivel 3/5)
+## 💾 PARTE 4: Back Que Guarda Bien y Filtra Bien (Nivel 4/5)
 
 1. ❓ PRETEST — Pedís del 29 de noviembre al 1 de diciembre y el back devuelve también el 27 de noviembre con 4097 filas, ¿dónde mirarías primero?
    > Respuesta esperada: en los nombres de los filtros que envía el front y en si el back los ignora.
