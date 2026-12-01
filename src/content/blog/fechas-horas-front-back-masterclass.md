@@ -6,7 +6,7 @@ type: "masterclass"
 level: "intermedio"
 category: "desarrollo"
 tags: ["fechas", "timezone", "utc", "backend", "frontend", "iso8601", "bug-real"]
-readingTime: 30
+readingTime: 35
 language: "es"
 ---
 
@@ -178,18 +178,18 @@ Niveles 1 → 5: PARTE 1 cimientos es Nivel 1, PARTE 2 instantes es Nivel 2, PAR
    * ➕ Otro error: comparar fechas como texto letra por letra en vez de comparar instantes. El texto 01/12/2026 es menor que 27/11/2026 si lo comparás como letras por el 0 inicial. Corrección: compará siempre números de instante, nunca texto.
 
 7. 🧪 PRÁCTICA — Si el resto del sistema usa fecha-desde y fecha-hasta y tu módulo manda inicio y fin, ¿qué harías sin romper lo viejo? Luego: pedís 29/11 al 01/12 y el total sigue en 4097, ¿qué 2 cosas mirás en la pestaña de red?
-   > Respuesta esperada: enviar los 4 nombres con el mismo valor normalizado para cubrir ambas convenciones. Ya reaparece normalizar de la PARTE 2. Segunda parte: miro los nombres exactos de los filtros enviados y las horas de inicio y fin, buscando fin a las 00:00 o nombres ignorados.
+   > Respuesta esperada: enviar los 4 nombres con el mismo valor normalizado para cubrir ambas convenciones. Ya reaparece normalizar de la PARTE 3. Segunda parte: miro los nombres exactos de los filtros enviados y las horas de inicio y fin, buscando fin a las 00:00 o nombres ignorados.
 
 8. 🔁 RECALL — Sin mirar: ¿por qué 27/11 podía aparecer si pediste desde 29/11? (Nivel Bloom: analizar.)
    > Respuesta esperada: porque el filtro fue ignorado por nombre incorrecto o recortado por hora, entonces llegaron filas fuera de rango.
 
 9. 📌 IDEA CLAVE — 💾 Normalizá el día completo y hablá el idioma de filtros del back.
 
-10. ✅ AUTO-CHEQUEO + SIGUIENTE — [ ] Normalizo inicio y fin del día. [ ] Verifico nombres de filtros en red. [ ] Entiendo inclusivo de día completo. Siguiente: PARTE 4 con front y defensa final.
+10. ✅ AUTO-CHEQUEO + SIGUIENTE — [ ] Normalizo inicio y fin del día. [ ] Verifico nombres de filtros en red. [ ] Entiendo inclusivo de día completo. Siguiente: PARTE 5 con front y defensa final.
 
 ---
 
-## 🖥️ PARTE 4: Front Que Muestra Bien y Se Defiende (Nivel 4/5)
+## 🖥️ PARTE 5: Front Que Muestra Bien y Se Defiende (Nivel 5/5)
 
 1. ❓ PRETEST — El selector muestra 29/11 al 01/12 pero la tabla trae 27/11, ¿es seguro culpar solo al back?
    > Respuesta esperada: no, el front también debe normalizar y filtrar en cliente como defensa.
