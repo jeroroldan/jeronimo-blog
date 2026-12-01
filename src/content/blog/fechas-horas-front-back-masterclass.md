@@ -6,7 +6,7 @@ type: "masterclass"
 level: "intermedio"
 category: "desarrollo"
 tags: ["fechas", "timezone", "utc", "backend", "frontend", "iso8601", "bug-real"]
-readingTime: 22
+readingTime: 30
 language: "es"
 ---
 
@@ -18,11 +18,11 @@ language: "es"
 
 *Cómo leerlo: empezás en FASE 1 con lo universal, pasás a FASE 2 con el back, y cerrás en FASE 3 con el front y el bug real.*
 
-* FASE 1 ⏰ Fundamentos: instante, calendario, UTC, timestamp e ISO.
+* FASE 1 🧱 Cimientos y fundamentos: qué es el tiempo, calendario, instante, UTC e ISO.
 * FASE 2 💾 Back: guardar, contrato de API y filtros por rango.
 * FASE 3 🖥️ Front: picker, normalizar día y mostrar en local.
 
-Niveles 1 → 5: PARTE 1 es Nivel 1, PARTE 2 es Nivel 2, PARTE 3 es Nivel 3, PARTE 4 es Nivel 4, y la práctica mixta final es Nivel 5.
+Niveles 1 → 5: PARTE 1 cimientos es Nivel 1, PARTE 2 instantes es Nivel 2, PARTE 3 zonas es Nivel 3, PARTE 4 back es Nivel 4, PARTE 5 front con práctica mixta es Nivel 5.
 
 ## 📦 Pre-entrenamiento: 7 términos antes de empezar
 
@@ -63,11 +63,14 @@ Niveles 1 → 5: PARTE 1 es Nivel 1, PARTE 2 es Nivel 2, PARTE 3 es Nivel 3, PAR
    * You Do: vos repetís la idea con un pago a las 18:00 y confirmás que también se mueve 3 horas hacia UTC.
    * Visual: Guardar en UTC → Enviar en ISO → Mostrar en local.
    * *Cómo leerlo: de izquierda a derecha, siempre en ese orden.*
+   * ➕ Segundo caso: turno de noche que cruza medianoche. Entrada 29/11 a las 22:00 y salida 30/11 a las 06:00 en Argentina. En universal son 30/11 a las 01:00 y 30/11 a las 09:00. El día cambia al viajar, pero el instante es el mismo.
+   * ➕ Tercer caso: Año Nuevo. Cuando en Buenos Aires son las 21:00 del 31/12, en Madrid ya es 01:00 del 01/01. Mismo instante universal, distinto día en el calendario local.
 
 6. ⚠️ CONTRA-EJEMPLO / ERROR TÍPICO — Guardar el cumpleaños 20 de mayo con hora incluida hace que en otro país aparezca como 19 de mayo. Corrección: para cumpleaños guardá solo día, mes y año, sin hora ni zona.
+   * ➕ Otro error: guardar la hora de un pago como texto 29/11 12:00 sin decir de qué ciudad. Al leerlo desde España se interpreta como 12:00 de España y el pago se mueve 4 horas. Corrección: guardá el instante en UTC más la ciudad de origen.
 
-7. 🧪 PRÁCTICA — Clasificá estos 3 en instante o calendario: hora de una recolección, cumpleaños de un recolector, vencimiento de una ruta que es solo día.
-   > Respuesta esperada: recolección es instante, cumpleaños es calendario, vencimiento por día es calendario.
+7. 🧪 PRÁCTICA — Clasificá estos 3 en instante o calendario: hora de una recolección, cumpleaños de un recolector, vencimiento de una ruta que es solo día. Luego clasificá estos 3 más: alarma del sensor a las 12:04:33 exactas, feriado nacional 25/12, horario semanal lunes a viernes de 09:00 a 18:00.
+   > Respuesta esperada: primera tanda: recolección es instante, cumpleaños es calendario, vencimiento por día es calendario. Segunda tanda: alarma del sensor es instante, feriado es calendario, horario semanal es calendario con hora repetida, no instante único.
 
 8. 🔁 RECALL — Sin mirar: ¿qué se guarda en UTC y qué se guarda como día suelto? (Nivel Bloom: comprender.)
    > Respuesta esperada: instantes en UTC, calendarios como día suelto.
@@ -96,11 +99,14 @@ Niveles 1 → 5: PARTE 1 es Nivel 1, PARTE 2 es Nivel 2, PARTE 3 es Nivel 3, PAR
    * You Do: vos explicás por qué conviene guardar ciudad Nueva York y calcular el número según la fecha.
    * Visual: Ciudad → Fecha → Número correcto.
    * *Cómo leerlo: la ciudad más la fecha te dan el número de ese día.*
+   * ➕ Segundo caso: reunión el 15/03 a las 14:30 en Buenos Aires vista desde Tokio. En Buenos Aires son las 14:30 del 15/03, en Tokio son las 02:30 del 16/03. Mismo instante, distinto día y hora local.
+   * ➕ Tercer caso: vuelo Madrid a Buenos Aires que sale 01/07 a las 10:00 de Madrid y llega 01/07 a las 16:00 de Buenos Aires. Parecen 6 horas, pero en universal son 08:00 a 19:00, o sea 11 horas de vuelo. Sin ciudad te engaña la resta directa.
 
 6. ⚠️ CONTRA-EJEMPLO / ERROR TÍPICO — Guardar texto de fecha sin letra final ni número, como 2024-03-15 15:00, deja el momento ambiguo y cada navegador lo lee distinto. Corrección: viajá siempre con texto completo con zona o con marca de universal.
+   * ➕ Otro error: asumir que Chile y Argentina siempre van juntos porque hoy ambos marcan menos 3. Chile cambia en verano y Argentina no, entonces en abril se separan una hora. Corrección: nunca copies el número del vecino, usá la ciudad de cada evento.
 
-7. 🧪 PRÁCTICA — Decí qué guardarías: vuelo que sale a las 10:00 de Madrid en julio, turno que es todos los lunes sin hora, registro de sensor con segundo exacto.
-   > Respuesta esperada: vuelo como instante con ciudad Madrid, lunes como calendario semanal, sensor como instante en UTC.
+7. 🧪 PRÁCTICA — Decí qué guardarías: vuelo que sale a las 10:00 de Madrid en julio, turno que es todos los lunes sin hora, registro de sensor con segundo exacto. Luego sumá: llamada entre Madrid y Buenos Aires en julio y en enero, ¿cambia la diferencia?
+   > Respuesta esperada: vuelo como instante con ciudad Madrid, lunes como calendario semanal, sensor como instante en UTC. Segunda parte: sí, en julio Madrid está en horario de verano y la diferencia con Buenos Aires es de 5 horas, en enero es de 4 horas.
 
 8. 🔁 RECALL — Sin mirar: ¿por qué la ciudad es más segura que el número solo? (Nivel Bloom: comprender.) Ya reaparece UTC de la PARTE 1.
    > Respuesta esperada: porque la ciudad conoce los cambios de verano y el número solo queda fijo y se vuelve falso.
@@ -129,11 +135,14 @@ Niveles 1 → 5: PARTE 1 es Nivel 1, PARTE 2 es Nivel 2, PARTE 3 es Nivel 3, PAR
    * You Do: vos repetís con rango 29/11 al 29/11 y confirmás que debe ir de 00:00 a 23:59 del mismo día.
    * Visual: Elegir rango → Normalizar a día completo → Enviar 4 nombres.
    * *Cómo leerlo: primero elegís, luego expandís al día completo, luego enviás.*
+   * ➕ Segundo caso: mismo filtro pero el back ignora los nombres. Pedís 29/11 al 01/12 y el back devuelve 4097 filas desde el 27/11. Ahí descubrís que viajaban solo 2 nombres y el resto del sistema usa otros 2. La corrección es enviar los 4 nombres con el mismo valor.
+   * ➕ Tercer caso: paginación con filtro. Pedís página 1 con 25 filas del 29/11 al 01/12 y el total dice 4097 en vez de unas 300. Eso confirma que el total es sin filtrar. La corrección es verificar el total después de normalizar, no solo la primera página.
 
 6. ⚠️ CONTRA-EJEMPLO / ERROR TÍPICO — Error doble del caso real: mandar fin a las 00:00 recorta el último día, y mandar nombres que el back no espera hace que el back ignore el filtro y devuelva todo. Corrección: normalizar horas y enviar tanto el par clásico como el par que usa el resto del sistema.
+   * ➕ Otro error: comparar fechas como texto letra por letra en vez de comparar instantes. El texto 01/12/2026 es menor que 27/11/2026 si lo comparás como letras por el 0 inicial. Corrección: compará siempre números de instante, nunca texto.
 
-7. 🧪 PRÁCTICA — Si el resto del sistema usa fecha-desde y fecha-hasta y tu módulo manda inicio y fin, ¿qué harías sin romper lo viejo?
-   > Respuesta esperada: enviar los 4 nombres con el mismo valor normalizado para cubrir ambas convenciones. Ya reaparece normalizar de la PARTE 2.
+7. 🧪 PRÁCTICA — Si el resto del sistema usa fecha-desde y fecha-hasta y tu módulo manda inicio y fin, ¿qué harías sin romper lo viejo? Luego: pedís 29/11 al 01/12 y el total sigue en 4097, ¿qué 2 cosas mirás en la pestaña de red?
+   > Respuesta esperada: enviar los 4 nombres con el mismo valor normalizado para cubrir ambas convenciones. Ya reaparece normalizar de la PARTE 2. Segunda parte: miro los nombres exactos de los filtros enviados y las horas de inicio y fin, buscando fin a las 00:00 o nombres ignorados.
 
 8. 🔁 RECALL — Sin mirar: ¿por qué 27/11 podía aparecer si pediste desde 29/11? (Nivel Bloom: analizar.)
    > Respuesta esperada: porque el filtro fue ignorado por nombre incorrecto o recortado por hora, entonces llegaron filas fuera de rango.
@@ -162,14 +171,19 @@ Niveles 1 → 5: PARTE 1 es Nivel 1, PARTE 2 es Nivel 2, PARTE 3 es Nivel 3, PAR
    * You Do: vos confirmás que el fin del 01/12 debe viajar como 01/12 a las 23:59 local para no perder ese día.
    * Visual: Elegir día → Pintar día completo → Mostrar en local.
    * *Cómo leerlo: el día elegido se expande y solo al final se muestra bonito.*
+   * ➕ Segundo caso: escribís el rango a mano como 29/11/2026 guion 1/12/2026 y el pedido no sale. El texto no es fecha válida hasta que el calendario lo convierte a día real. La corrección es elegir desde el calendario o validar el texto antes de pedir.
+   * ➕ Tercer caso: pasás de página 1 a página 2 con el mismo filtro y la tabla salta al 27/11. La página 2 se pidió sin reenviar el rango normalizado. La corrección es que cada cambio de página reenvíe el mismo rango guardado.
 
 6. ⚠️ CONTRA-EJEMPLO / ERROR TÍPICO — Esperar 300 milisegundos sin controlar duplicados dispara dos pedidos iguales, y si el rango es inválido y volvés al rango viejo, el error viejo queda pegado. Corrección: ignorar duplicados exactos y limpiar el error cuando volvés al rango bueno.
+   * ➕ Otro error: mostrar la fecha universal cruda en la tabla en vez de convertir a local. El usuario ve 27/11 a las 03:00 universal y cree que es un dato viejo, cuando en local es 27/11 a las 00:00. Corrección: convertir a local solo al pintar, nunca al guardar.
 
 7. 🧪 PRÁCTICA MIXTA (Nivel 5/5) — Mezcla de las 3 FASES con contexto nuevo: tenés recolección del 27/11 a las 12:00, filtro 29/11 al 01/12, y back que ignora filtros.
    * A: ¿es instante o calendario esa recolección? ¿Y el filtro?
    * B: si el back ignora el filtro, ¿qué defensa del front evita mostrar el 27/11?
    * C: ¿qué 4 nombres de fecha mandarías y con qué horas?
-   > Respuesta esperada: A: ambos son instantes con rango. B: filtro en cliente por fecha entre inicio y fin. C: inicio y fin más fecha-desde y fecha-hasta, de 00:00 a 23:59. Ya reaparecen UTC, timezone y normalizar.
+   * D: pasás a página 2 y vuelve el 27/11, ¿qué olvidó reenviar el front?
+   * E: el usuario escribe el rango a mano y no sale el pedido, ¿qué validás primero?
+   > Respuesta esperada: A: ambos son instantes con rango. B: filtro en cliente por fecha entre inicio y fin. C: inicio y fin más fecha-desde y fecha-hasta, de 00:00 a 23:59. D: olvidó reenviar el rango normalizado en el cambio de página. E: que ambas fechas sean días válidos antes de pedir. Ya reaparecen UTC, timezone y normalizar.
 
 8. 🔁 RECALL — Sin mirar: ¿cuáles son las 3 defensas del front ante un back que ignora fechas? (Nivel Bloom: evaluar.)
    > Respuesta esperada: normalizar día completo, evitar pedidos duplicados y filtrar en cliente por rango.
